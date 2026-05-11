@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700&family=Outfit:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Nanum Gothic", "Malgun Gothic", "맑은 고딕", AppleSDGothicNeo-Regular, sans-serif;
+  --font-display: "Outfit", sans-serif;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  body {
+    @apply antialiased bg-[#FDFDFD] text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 text-[14px] leading-[1.6];
+    font-family: "Nanum Gothic", "Malgun Gothic", "맑은 고딕", AppleSDGothicNeo-Regular, sans-serif;
+  }
+}
+
+@media print {
+  body {
+    background: white;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+.watermark-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.watermark-container::before {
+  content: "AI Job Mentor";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-30deg);
+  font-size: 150px;
+  font-weight: 900;
+  color: rgba(79, 70, 229, 0.03); /* Even more subtle */
+  pointer-events: none;
+  z-index: 0;
+  white-space: nowrap;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+/* Sophisticated Prose Styles for the Report */
+.prose-report {
+  @apply text-slate-700 leading-loose relative z-10;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-200 rounded-full hover:bg-slate-300 transition-colors;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
